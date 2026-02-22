@@ -1,5 +1,5 @@
 /* -------------------------------------------------------
- *  ARMONIA STYLED LYRIC WRITER - FRONTEND LOGIC
+ *  AI LYRIC TOOLS STYLED LYRIC WRITER - FRONTEND LOGIC
  *  Features:
  *   - Dialect dropdown
  *   - Genre multiselect (0-2 genres)
@@ -38,7 +38,7 @@ if (
   !lyricGenerateBtn ||
   !lyricOutput
 ) {
-  console.error("[Armonia LyricAssistant] Missing expected DOM elements. Check IDs in index.html.");
+  console.error("[Lyric Tools LyricAssistant] Missing expected DOM elements. Check IDs in index.html.");
 }
 
 
@@ -236,7 +236,7 @@ async function generateLyrics() {
 
     if (!resp.ok) {
       const errText = await resp.text();
-      console.error("[Armonia LyricAssistant] Worker error:", errText);
+      console.error("[Lyric Tools LyricAssistant] Worker error:", errText);
       lyricOutput.textContent = "⚠️ Error: could not generate lyrics.";
       return;
     }
@@ -246,7 +246,7 @@ async function generateLyrics() {
 
     lyricOutput.textContent = lyrics;
   } catch (err) {
-    console.error("[Armonia LyricAssistant] Network error:", err);
+    console.error("[Lyric Tools LyricAssistant] Network error:", err);
     lyricOutput.textContent = "⚠️ Network error. Please try again.";
   }
 }

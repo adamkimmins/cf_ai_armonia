@@ -1,5 +1,5 @@
 /* -------------------------------------------------------
- *  ARMONIA HELP CHAT
+ *  AI LYRIC TOOLS HELP CHAT
  * -----------------------------------------------------*/
 
 // DOM references
@@ -158,5 +158,5 @@ helpInput?.addEventListener("keydown", (e) => {
  * -----------------------------------------------------*/
 helpAppend(
   "assistant",
-  "Hey! I'm Armonia’s help assistant. Ask me about recording or how to use any feature!"
+  "Hey! I'm a Lyric Tools help assistant. Ask me about recording or how to use any feature!"
 );

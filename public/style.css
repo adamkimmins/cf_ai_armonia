@@ -68,7 +68,7 @@ body {
 }
 
 /* Main 3-panel layout */
-#armonia-layout {
+#lyrics-layout {
   display: flex;
   align-items: flex-start;
   justify-content: center;
