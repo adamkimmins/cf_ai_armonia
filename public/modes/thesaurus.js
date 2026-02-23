@@ -1,5 +1,5 @@
 /* -------------------------------------------------------
- *  ARMONIA THESAURUS TOOL - FRONTEND LOGIC (Simplified)
+ *  AI LYRIC TOOLS THESAURUS TOOL - FRONTEND LOGIC (Simplified)
  *  Features:
  *    Line-numbered textarea (counts wrapped + blank lines)
  *    Auto-comma on Enter for user-created lines only
@@ -19,7 +19,7 @@ document.body.appendChild(mirror);
 
 // Input validation
 if (!synInput || !synLineNumbers || !synButton || !synOutput) {
-  console.error("[Armonia Thesaurus] Missing expected DOM elements.");
+  console.error("[Lyric Tools Thesaurus] Missing expected DOM elements.");
 }
 
 /* -------------------------------------------------------
@@ -345,7 +345,7 @@ async function analyzeSynonyms() {
     const data = await resp.json();
     synOutput.innerHTML = renderMarkdown(data.output);
   } catch (err) {
-    console.error("[Armonia Thesaurus] Network error:", err);
+    console.error("[Lyric Tools Thesaurus] Network error:", err);
     synOutput.innerHTML =
       "<p><strong>Error:</strong> Network issue.</p>";
   }

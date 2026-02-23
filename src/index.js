@@ -1,4 +1,4 @@
-import armoniaProtocol from "./prompts/armonia_protocol.txt";
+import lyricProtocol from "./prompts/lyric_protocol.txt";
 import helpPrompt from "./prompts/help_mode.txt";
 import writingPrompt from "./prompts/writing_mode.txt";
 import thesaurusPrompt from "./prompts/thesaurus_mode.txt";
@@ -76,7 +76,7 @@ export default {
     if (url.pathname === "/rhyme") {
       const { target, dialect, genres } = request.json();
 
-      const system = armoniaProtocol
+      const system = lyricProtocol
         .replace(/{{MODE}}/g, "RHYME_ENGINE")
         .replace(/{{TARGET}}/g, target)
         .replace(/{{DIALECT}}/g, dialect)

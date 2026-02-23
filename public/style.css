@@ -26,6 +26,11 @@
   --radius: 10px;
   --transition-fast: 0.2s ease;
   --transition-med: 0.35s ease;
+
+  /* mode toggle */
+  --page-pad: clamp(12px, 2.5vw, 32px);
+  --page-max: 680px;
+  --tabs-h: 46px;
 }
 
 :root {
@@ -47,6 +52,64 @@ button {
   font-size: 15px;
 }
 
+.mode-tabs {
+  height: var(--tabs-h);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mode-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.mode-tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.mode-tab.is-active {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text);
+}
+
+/* ---- Mode visibility ---- */
+.mode-panel {
+  display: none;              /* hide all by default */
+}
+
+/* show the active one */
+body[data-mode="help-chat"] #help-chat,
+body[data-mode="lyric-writer"] #lyric-writer,
+body[data-mode="thesaurus"] #thesaurus {
+  display: flex;     
+  flex-direction: column;
+}
+
+/* Help chat: make log expand instead of being stuck at 380px */
+#help-chat-log {
+  flex: 1;
+  max-height: none;   /* override your max-height: 380px */
+  min-height: 150px;
+}
+
+/* Writer + thesaurus outputs can grow without breaking layout */
+#lyric-output,
+#synonym-output {
+  overflow: auto;
+  max-height: 40dvh; /* keeps it from eating the whole screen */
+}
+
 /* Global selection (text-only purple) */
 ::selection,
 ::-moz-selection {
@@ -60,33 +123,49 @@ button {
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
-  display: block;
-  padding: 2rem;
+  /* display: block; */
+  padding: var(--page-pad);
+}
+
+.page {
+  width: min(var(--page-max), 100%);
+  margin: 0 auto;
+  min-height: calc(100dvh - (var(--page-pad) * 2));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header h1 {
+  margin: 0 0 1.7rem;
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: 0.5px;
 }
 
 /* Main 3-panel layout */
-#armonia-layout {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2.5rem;
+#lyrics-layout {
+  flex: 1;
+  display: block;
   width: 100%;
-  padding: 2rem;
+  padding: 0;
 }
 
 /* Shared panel styling (Help, Lyric, Thesaurus) */
 .panel {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  flex: none;
+
   background: var(--panel-bg);
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   padding: 1.4rem;
-  flex: 1;
-  max-width: 360px;
-  min-width: 200px;
-  transition: background-color var(--transition-med);
+  min-height: 0;
 }
 
 .panel:hover,
@@ -605,4 +684,37 @@ input[type="range"]::-webkit-slider-thumb:hover {
   line-height: 1.4em;
   padding: 8px;
   box-sizing: border-box;
+}
+
+
+/* Mobile styles */
+@media (max-width: 640px) {
+  body {
+    padding: 0; /* removes side gutters so the panel bg can go full width */
+  }
+
+  .page {
+    width: 100%;
+    min-height: 100dvh;
+    gap: 12px;
+  }
+
+  .app-header {
+    padding: 12px 12px 0 12px;
+  }
+
+  #lyrics-layout {
+    padding: 0;
+  }
+
+  .panel {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    padding: 14px 12px;
+  }
+
+  .mode-tabs {
+    margin: 0 12px;
+  }
 }
